@@ -39,7 +39,7 @@ function App() {
         ? { email: loginData.email, password: loginData.password }
         : { name: signupData.name, email: signupData.email, password: signupData.password };
 
-      const response = await fetch(`http://localhost:8000${endpoint}`, {
+      const response = await fetch(`${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
@@ -68,7 +68,7 @@ function App() {
 
   const handleResetPassword = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/change-password', {
+      const response = await fetch('/api/change-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(resetData)
@@ -109,7 +109,7 @@ function App() {
   const handleGenerateBullets = async () => {
     setBulletLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/generate-bullets', {
+      const response = await fetch('/api/generate-bullets', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -140,7 +140,7 @@ function App() {
     formData.append('file', selectedFile);
 
     try {
-      const response = await fetch('http://localhost:8000/api/review', {
+      const response = await fetch('/api/review', {
         method: 'POST',
         body: formData,
       });
