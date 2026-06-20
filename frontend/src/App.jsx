@@ -283,14 +283,14 @@ function App() {
             <button className="btn btn-outline" style={{ border: 'none' }} onClick={() => handleNavigate('review')}>Review</button>
             <button className="btn btn-primary" onClick={() => handleNavigate('build')}>Build</button>
             
-            <div style={{ width: '1px', height: '2rem', background: 'var(--color-border)', margin: '0 0.5rem' }}></div>
+            <div className="nav-separator" style={{ width: '1px', height: '2rem', background: 'var(--color-border)', margin: '0 0.5rem' }}></div>
             
             {token ? (
               <div style={{ marginLeft: '1rem' }}>
                 <button className="btn btn-outline" onClick={handleLogout}>Logout</button>
               </div>
             ) : (
-              <div style={{ display: 'flex', gap: '1rem', marginLeft: '1rem' }}>
+              <div className="auth-action-btns" style={{ display: 'flex', gap: '1rem', marginLeft: '1rem' }}>
                 <button className="btn btn-outline" onClick={() => setView('login')}>Login</button>
                 <button className="btn btn-primary" onClick={() => setView('signup')}>Sign Up</button>
               </div>
@@ -313,7 +313,7 @@ function App() {
               </button>
             </div>
             
-            <div className="glass-panel fade-in" style={{ marginTop: '5rem', display: 'flex', justifyContent: 'space-around', animationDelay: '0.6s' }}>
+            <div className="glass-panel fade-in stats-row" style={{ marginTop: '5rem', display: 'flex', justifyContent: 'space-around', animationDelay: '0.6s', flexWrap: 'wrap' }}>
               <div>
                 <h3 style={{ fontSize: '2rem', color: 'var(--color-primary)' }}>100%</h3>
                 <p>ATS Compatibility</p>
@@ -383,7 +383,7 @@ function App() {
           <div className="glass-panel slide-up" style={{ display: 'flex', flexWrap: 'wrap', overflow: 'hidden', padding: 0, minHeight: '600px', pointerEvents: 'auto', border: '1px solid rgba(59, 130, 246, 0.3)', boxShadow: '0 20px 50px rgba(0,0,0,0.5)' }}>
             
             {/* Left Side: Background Image */}
-            <div style={{ flex: '1 1 400px', minHeight: '300px', background: 'url(/auth-bg.png) center/cover no-repeat', display: 'flex', alignItems: 'flex-end', padding: '3rem', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ flex: '1 1 300px', minHeight: '300px', background: 'url(/auth-bg.png) center/cover no-repeat', display: 'flex', alignItems: 'flex-end', padding: '2rem', position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(to top, rgba(15, 23, 42, 0.95), rgba(15,23,42,0.1))' }}></div>
               
               {/* Moving Objects */}
@@ -399,8 +399,8 @@ function App() {
             </div>
 
             {/* Right Side: 3D Flip Form */}
-            <div style={{ flex: '1 1 400px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 2rem', background: 'rgba(15, 23, 42, 0.4)' }}>
-              <div className="perspective-container" style={{ width: '100%', maxWidth: '380px', minHeight: '520px' }}>
+            <div style={{ flex: '1 1 300px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem', background: 'rgba(15, 23, 42, 0.4)' }}>
+              <div className="perspective-container" style={{ width: '100%', maxWidth: '380px', margin: '0 auto', minHeight: '520px' }}>
                 <div className={`auth-card ${view === 'signup' ? 'is-flipped' : ''}`}>
                 
                 {/* LOGIN FACE (Front) */}
@@ -581,7 +581,7 @@ function App() {
       {/* Change Password Modal */}
       {showResetModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, backdropFilter: 'blur(10px)' }}>
-          <div className="glass-panel slide-up" style={{ width: '400px', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem', position: 'relative' }}>
+          <div className="glass-panel slide-up modal-animate" style={{ width: '90%', maxWidth: '400px', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem', position: 'relative' }}>
             <button onClick={() => setShowResetModal(false)} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', color: 'white', fontSize: '1.5rem', cursor: 'pointer', opacity: 0.7 }}>&times;</button>
             <h3 style={{ textAlign: 'center', fontSize: '1.5rem', textShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>Change Password</h3>
             

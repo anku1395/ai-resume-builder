@@ -125,6 +125,7 @@ p {
 
 input, textarea {
   width: 100%;
+  min-width: 0;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
   background: rgba(0, 0, 0, 0.2);
@@ -226,7 +227,7 @@ label {
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
 }
 
 .auth-back {
@@ -237,11 +238,26 @@ label {
 @media (max-width: 768px) {
   h1 { font-size: 2rem !important; }
   h2 { font-size: 1.5rem !important; }
-  .container { padding: 1rem; width: 95%; }
-  .glass-panel { padding: 1.5rem; }
+  .container { padding: 1rem; width: 100%; overflow-x: hidden; }
+  .glass-panel { padding: 1.5rem !important; }
   .btn { padding: 0.6rem 1rem !important; font-size: 0.9rem !important; }
   input, textarea { font-size: 1rem; }
   .resume-preview { padding: 1.5rem !important; min-height: 400px !important; }
+  .auth-face { padding: 2rem 1rem !important; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.75rem !important; }
+  .glass-panel { padding: 1rem !important; border-radius: var(--radius-md) !important; }
+  nav { flex-direction: column !important; align-items: stretch !important; gap: 0.5rem !important; }
+  nav > div:last-child { flex-direction: column !important; width: 100% !important; }
+  nav .btn { width: 100% !important; margin-bottom: 0.25rem !important; margin-left: 0 !important; }
+  .nav-separator { display: none !important; }
+  .auth-action-btns { margin-left: 0 !important; width: 100% !important; flex-direction: column !important; }
+  .perspective-container { min-height: 450px !important; }
+  .auth-face { padding: 1.5rem 1rem !important; }
+  .modal-animate { width: 95% !important; }
+  .stats-row { flex-direction: column !important; gap: 2rem !important; align-items: center !important; }
 }
 
 @media print {
